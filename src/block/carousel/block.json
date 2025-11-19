@@ -1,0 +1,124 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "telex/carousel-de-imagens-2025",
+	"version": "0.2.0",
+	"title": "Carousel de Imagens 2025",
+	"category": "media",
+	"icon": "images-alt2",
+	"description": "Um carousel de imagens e vídeos responsivo e elegante, com legendas customizáveis e totalmente integrado ao tema Twenty Twenty-Five.",
+	"example": {
+		"attributes": {
+			"media": [],
+			"imagesPerView": 3,
+			"imageGap": 20,
+			"showNavigation": true,
+			"showDots": true,
+			"autoplay": true,
+			"autoplaySpeed": 3000,
+			"imageHeight": "auto",
+			"captionPosition": "below",
+			"captionAlignment": "center",
+			"captionColor": "contrast",
+			"captionBackgroundColor": "base",
+			"captionFontSize": "medium",
+			"imageShadow": true,
+			"shadowIntensity": "medium"
+		}
+	},
+	"attributes": {
+		"media": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"imagesPerView": {
+			"type": "number",
+			"default": 3
+		},
+		"imageGap": {
+			"type": "number",
+			"default": 20
+		},
+		"showNavigation": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplaySpeed": {
+			"type": "number",
+			"default": 3000
+		},
+		"imageHeight": {
+			"type": "string",
+			"default": "auto"
+		},
+		"customHeight": {
+			"type": "number",
+			"default": 400
+		},
+		"captionPosition": {
+			"type": "string",
+			"default": "below"
+		},
+		"captionAlignment": {
+			"type": "string",
+			"default": "center"
+		},
+		"captionColor": {
+			"type": "string",
+			"default": "contrast"
+		},
+		"captionBackgroundColor": {
+			"type": "string",
+			"default": "base"
+		},
+		"captionFontSize": {
+			"type": "string",
+			"default": "medium"
+		},
+		"imageShadow": {
+			"type": "boolean",
+			"default": true
+		},
+		"shadowIntensity": {
+			"type": "string",
+			"default": "medium"
+		},
+		"navColor": {
+			"type": "string",
+			"default": "base"
+		},
+		"navIconColor": {
+			"type": "string",
+			"default": "contrast"
+		},
+		"dotsColor": {
+			"type": "string",
+			"default": "contrast"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "carousel-de-imagens-2025",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

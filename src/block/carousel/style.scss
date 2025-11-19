@@ -1,0 +1,344 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ */
+
+.carousel-de-imagens-2025 {
+	position: relative;
+	width: 100%;
+	margin: 2rem 0;
+
+	.carousel-container {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.carousel-viewport {
+		width: 100%;
+		overflow: hidden;
+		border-radius: 8px;
+	}
+
+	.carousel-track {
+		display: flex;
+		transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		will-change: transform;
+	}
+
+	.carousel-slide {
+		flex: 0 0 100%;
+		display: flex;
+		width: 100%;
+	}
+
+	.carousel-media-item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+
+		&.caption-position-overlay-bottom,
+		&.caption-position-overlay-center {
+			.carousel-media {
+				position: relative;
+			}
+		}
+	}
+
+	.carousel-media {
+		position: relative;
+		overflow: hidden;
+		border-radius: 6px;
+		background: var(--wp--preset--color--contrast-3, #f0f0f0);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+		img,
+		video {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		img {
+			transition: transform 0.3s ease;
+		}
+
+		&:hover img {
+			transform: scale(1.05);
+		}
+
+		video {
+			object-fit: contain;
+		}
+	}
+
+	// Caption styles
+	.carousel-caption {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		transition: all 0.3s ease;
+
+		p {
+			margin: 0;
+			line-height: 1.5;
+		}
+
+		// Position: below
+		&.below {
+			margin-top: 0.75rem;
+		}
+
+		// Position: overlay
+		&.overlay {
+			position: absolute;
+			left: 0;
+			right: 0;
+			padding: 1rem 1.25rem;
+			backdrop-filter: blur(8px);
+
+			&.overlay-bottom {
+				bottom: 0;
+			}
+
+			&.overlay-center {
+				top: 50%;
+				transform: translateY(-50%);
+			}
+		}
+
+		// Alignment
+		&.align-left {
+			text-align: left;
+		}
+
+		&.align-center {
+			text-align: center;
+		}
+
+		&.align-right {
+			text-align: right;
+		}
+
+		// Font sizes
+		&.size-small {
+			font-size: var(--wp--preset--font-size--small, 0.875rem);
+		}
+
+		&.size-medium {
+			font-size: var(--wp--preset--font-size--medium, 1rem);
+		}
+
+		&.size-large {
+			font-size: var(--wp--preset--font-size--large, 1.25rem);
+		}
+
+		// Colors
+		&.color-contrast {
+			color: var(--wp--preset--color--contrast, #000);
+		}
+
+		&.color-contrast-2 {
+			color: var(--wp--preset--color--contrast-2, #666);
+		}
+
+		&.color-base {
+			color: var(--wp--preset--color--base, #fff);
+		}
+
+		&.color-base-2 {
+			color: var(--wp--preset--color--base-2, #f9f9f9);
+		}
+
+		&.color-accent {
+			color: var(--wp--preset--color--accent, #0073aa);
+		}
+
+		// Background colors for overlay
+		&.bg-base {
+			background-color: var(--wp--preset--color--base, #fff);
+		}
+
+		&.bg-base-2 {
+			background-color: var(--wp--preset--color--base-2, #f9f9f9);
+		}
+
+		&.bg-contrast {
+			background-color: var(--wp--preset--color--contrast, #000);
+		}
+
+		&.bg-dark-transparent {
+			background-color: rgba(0, 0, 0, 0.7);
+		}
+
+		&.bg-light-transparent {
+			background-color: rgba(255, 255, 255, 0.7);
+		}
+	}
+
+	// Navigation arrows
+	.carousel-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		border: none;
+		border-radius: 50%;
+		width: 48px;
+		height: 48px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		z-index: 10;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+		&:hover {
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+			transform: translateY(-50%) scale(1.1);
+		}
+
+		&:active {
+			transform: translateY(-50%) scale(0.95);
+		}
+
+		// Background colors
+		&.bg-base {
+			background-color: var(--wp--preset--color--base, #fff);
+		}
+
+		&.bg-base-2 {
+			background-color: var(--wp--preset--color--base-2, #f9f9f9);
+		}
+
+		&.bg-contrast {
+			background-color: var(--wp--preset--color--contrast, #000);
+		}
+
+		&.bg-accent {
+			background-color: var(--wp--preset--color--accent, #0073aa);
+		}
+
+		// Icon colors
+		svg.icon-contrast {
+			color: var(--wp--preset--color--contrast, #000);
+		}
+
+		svg.icon-base {
+			color: var(--wp--preset--color--base, #fff);
+		}
+
+		svg.icon-accent {
+			color: var(--wp--preset--color--accent, #0073aa);
+		}
+
+		&.carousel-nav-prev {
+			left: 1rem;
+		}
+
+		&.carousel-nav-next {
+			right: 1rem;
+		}
+	}
+
+	// Dots
+	.carousel-dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+		padding: 0.5rem;
+	}
+
+	.carousel-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		border: 2px solid;
+		background: transparent;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		padding: 0;
+
+		// Dot colors
+		&.color-contrast {
+			border-color: var(--wp--preset--color--contrast, #000);
+
+			&.active {
+				background: var(--wp--preset--color--contrast, #000);
+			}
+		}
+
+		&.color-base {
+			border-color: var(--wp--preset--color--base, #fff);
+
+			&.active {
+				background: var(--wp--preset--color--base, #fff);
+			}
+		}
+
+		&.color-accent {
+			border-color: var(--wp--preset--color--accent, #0073aa);
+
+			&.active {
+				background: var(--wp--preset--color--accent, #0073aa);
+			}
+		}
+
+		&:hover {
+			transform: scale(1.2);
+			border-width: 3px;
+		}
+
+		&.active {
+			transform: scale(1.3);
+		}
+
+		&:focus {
+			outline: 2px solid;
+			outline-offset: 2px;
+		}
+	}
+
+	/* Responsive adjustments */
+	@media (max-width: 768px) {
+		.carousel-nav {
+			width: 40px;
+			height: 40px;
+
+			&.carousel-nav-prev {
+				left: 0.5rem;
+			}
+
+			&.carousel-nav-next {
+				right: 0.5rem;
+			}
+		}
+
+		.carousel-dots {
+			margin-top: 1rem;
+			gap: 0.5rem;
+		}
+
+		.carousel-dot {
+			width: 8px;
+			height: 8px;
+		}
+
+		.carousel-caption {
+			padding: 0.5rem 0.75rem;
+			font-size: 0.875rem;
+
+			&.overlay {
+				padding: 0.75rem 1rem;
+			}
+		}
+	}
+
+	/* Accessibility */
+	.carousel-nav:focus-visible,
+	.carousel-dot:focus-visible {
+		outline: 2px solid;
+		outline-offset: 4px;
+	}
+}

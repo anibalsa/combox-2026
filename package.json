@@ -1,0 +1,20 @@
+{
+  "name": "combox-2026",
+  "version": "0.3.0",
+  "description": "Plugin WordPress com blocos Gutenberg de comunicação visual, incluindo carousel de imagens/vídeos, depoimentos e mais. Coleção expansível, responsiva, integrada ao tema Twenty Twenty-Five ou a temas próprios Combox.",
+  "author": "Anibal Sá Design, com créditos para TelexAI, Perplexity AI e ChatGPT",
+  "license": "GPL-2.0-or-later",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "wp-scripts build --webpack-copy-php",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "start": "wp-scripts start --blocks-manifest"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.15.0"
+  }
+}

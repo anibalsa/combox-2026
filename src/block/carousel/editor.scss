@@ -1,0 +1,26 @@
+
+/**
+ * The following styles get applied inside the editor only.
+ */
+
+.carousel-de-imagens-2025 {
+	.components-placeholder {
+		min-height: 300px;
+		background: var(--wp--preset--color--base-2, #f9f9f9);
+		border: 2px dashed var(--wp--preset--color--contrast-3, #ddd);
+		border-radius: 8px;
+
+		.components-placeholder__label {
+			color: var(--wp--preset--color--contrast, #000);
+			font-weight: 600;
+		}
+
+		.components-placeholder__instructions {
+			color: var(--wp--preset--color--contrast-2, #666);
+		}
+
+		.components-button {
+			margin-top: 1rem;
+		}
+	}
+}

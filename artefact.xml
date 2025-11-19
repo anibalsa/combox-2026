@@ -1,0 +1,1561 @@
+<?xml version="1.0"?><artefact xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="artefact.xsd" name="Carousel de Imagens 2025" slug="carousel-de-imagens-2025" type="code-package" schemaVersion="2">
+  <file path="readme.txt">
+    <description>This file contains the readme information for the block. It is used to provide information about the block, its usage, and any other relevant details.</description>
+    <content><![CDATA[
+=== Carousel de Imagens 2025 ===
+
+Contributors:      WordPress Telex
+Tags:              block, carousel, images, slideshow, gallery
+Tested up to:      6.8
+Stable tag:        0.1.0
+License:           GPLv2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+
+Um bloco de carousel de imagens totalmente integrado ao tema Twenty Twenty-Five, responsivo e acessível.
+
+== Description ==
+
+O Carousel de Imagens 2025 é um bloco Gutenberg avançado e nativo, projetado especificamente para integração perfeita com o tema Twenty Twenty-Five. Este bloco oferece uma experiência elegante de slideshow de imagens com controles intuitivos e configurações flexíveis.
+
+Características principais:
+
+* **Seleção de múltiplas imagens** - Utilize a biblioteca de mídia nativa do WordPress para escolher suas imagens
+* **Layout configurável** - Exiba 1, 2 ou 3 imagens por vez
+* **Espaçamento personalizável** - Controle o espaçamento entre as imagens
+* **Navegação completa** - Setas laterais e indicadores de progresso (pontos)
+* **Autoplay inteligente** - Configure a velocidade ou desative completamente
+* **Totalmente responsivo** - Adapta-se perfeitamente a qualquer tamanho de tela
+* **Acessível** - Navegação por teclado e marcação semântica adequada
+* **Preview em tempo real** - O editor mostra exatamente como ficará no frontend
+* **100% traduzível** - Todas as strings prontas para internacionalização
+
+O bloco utiliza exclusivamente componentes nativos do Gutenberg, garantindo consistência visual total com o tema Twenty Twenty-Five e máxima performance.
+
+== Installation ==
+
+Este bloco é integrado diretamente ao tema-filho Twenty Twenty-Five:
+
+1. Certifique-se de que o tema Twenty Twenty-Five está ativo
+2. Faça upload dos arquivos do bloco para `/wp-content/themes/twentytwentyfive-child/blocks/carousel-de-imagens-2025/`
+3. O bloco será automaticamente registrado e estará disponível no editor
+
+== Frequently Asked Questions ==
+
+= O bloco funciona com outros temas? =
+
+Este bloco foi desenvolvido especificamente para o tema Twenty Twenty-Five e requer que este tema esteja ativo para funcionar corretamente.
+
+= Posso adicionar legendas às imagens? =
+
+Atualmente o bloco foca em exibir as imagens de forma limpa e elegante. Legendas podem ser adicionadas em futuras versões.
+
+= O carousel é acessível? =
+
+Sim! O bloco inclui suporte completo para navegação por teclado (setas, Tab, Enter) e utiliza marcação semântica adequada para leitores de tela.
+
+= Posso desativar o autoplay? =
+
+Absolutamente! Há uma opção no painel de configurações para desativar completamente o autoplay.
+
+== Screenshots ==
+
+1. Interface do editor mostrando a seleção de imagens e controles de configuração
+2. Carousel exibindo 3 imagens por vez com navegação
+3. Painel de configurações com todas as opções disponíveis
+4. Visualização responsiva em dispositivos móveis
+
+== Changelog ==
+
+= 0.1.0 =
+* Lançamento inicial
+* Suporte para múltiplas imagens
+* Configurações de layout (1, 2 ou 3 imagens)
+* Controle de espaçamento
+* Navegação por setas e indicadores
+* Autoplay configurável
+* Totalmente responsivo e acessível
+
+== Technical Details ==
+
+O bloco é construído utilizando:
+* Block API v3 do WordPress
+* Componentes nativos do @wordpress/components
+* React hooks do @wordpress/element
+* Media utils do @wordpress/block-editor
+* CSS moderno com variáveis CSS nativas do tema
+
+Nenhuma dependência externa é necessária, garantindo performance máxima e compatibilidade total com o ecossistema WordPress.
+]]></content>
+  </file>
+  <file path="carousel-de-imagens-2025.php">
+    <description>This file contains the block registration code in the form of a single block plugin. Any other plugin related functionality should be added to this file. All block rendering functionality should go to the `render.php` file.</description>
+    <content><![CDATA[<?php
+/**
+ * Plugin Name:       Carousel de Imagens 2025
+ * Description:       Um bloco de carousel de imagens totalmente integrado ao tema Twenty Twenty-Five, responsivo e acessível.
+ * Version:           0.1.0
+ * Requires at least: 6.4
+ * Requires PHP:      7.4
+ * Author:            WordPress Telex
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       carousel-de-imagens-2025
+ *
+ * @package CarouselDeImagens2025
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Registers the block using the metadata loaded from the `block.json` file.
+ * Behind the scenes, it registers also all assets so they can be enqueued
+ * through the block editor in the corresponding context.
+ *
+ * @see https://developer.wordpress.org/reference/functions/register_block_type/
+ */
+function carousel_de_imagens_2025_block_init() {
+	register_block_type( __DIR__ . '/build/' );
+}
+add_action( 'init', 'carousel_de_imagens_2025_block_init' );
+
+/**
+ * Enqueue frontend scripts for carousel functionality
+ */
+function carousel_de_imagens_2025_enqueue_frontend_scripts() {
+	if ( has_block( 'telex/carousel-de-imagens-2025' ) ) {
+		wp_enqueue_script(
+			'carousel-de-imagens-2025-frontend',
+			plugins_url( 'build/view.js', __FILE__ ),
+			array(),
+			'0.1.0',
+			true
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'carousel_de_imagens_2025_enqueue_frontend_scripts' );
+]]></content>
+  </file>
+  <file path="src/block.json">
+    <description>This file contains metadata about the block including its name, title, category, icon, and other properties.</description>
+    <content><![CDATA[{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "telex/carousel-de-imagens-2025",
+	"version": "0.2.0",
+	"title": "Carousel de Imagens 2025",
+	"category": "media",
+	"icon": "images-alt2",
+	"description": "Um carousel de imagens e vídeos responsivo e elegante, com legendas customizáveis e totalmente integrado ao tema Twenty Twenty-Five.",
+	"example": {
+		"attributes": {
+			"media": [],
+			"imagesPerView": 3,
+			"imageGap": 20,
+			"showNavigation": true,
+			"showDots": true,
+			"autoplay": true,
+			"autoplaySpeed": 3000,
+			"imageHeight": "auto",
+			"captionPosition": "below",
+			"captionAlignment": "center",
+			"captionColor": "contrast",
+			"captionBackgroundColor": "base",
+			"captionFontSize": "medium",
+			"imageShadow": true,
+			"shadowIntensity": "medium"
+		}
+	},
+	"attributes": {
+		"media": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"imagesPerView": {
+			"type": "number",
+			"default": 3
+		},
+		"imageGap": {
+			"type": "number",
+			"default": 20
+		},
+		"showNavigation": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplaySpeed": {
+			"type": "number",
+			"default": 3000
+		},
+		"imageHeight": {
+			"type": "string",
+			"default": "auto"
+		},
+		"customHeight": {
+			"type": "number",
+			"default": 400
+		},
+		"captionPosition": {
+			"type": "string",
+			"default": "below"
+		},
+		"captionAlignment": {
+			"type": "string",
+			"default": "center"
+		},
+		"captionColor": {
+			"type": "string",
+			"default": "contrast"
+		},
+		"captionBackgroundColor": {
+			"type": "string",
+			"default": "base"
+		},
+		"captionFontSize": {
+			"type": "string",
+			"default": "medium"
+		},
+		"imageShadow": {
+			"type": "boolean",
+			"default": true
+		},
+		"shadowIntensity": {
+			"type": "string",
+			"default": "medium"
+		},
+		"navColor": {
+			"type": "string",
+			"default": "base"
+		},
+		"navIconColor": {
+			"type": "string",
+			"default": "contrast"
+		},
+		"dotsColor": {
+			"type": "string",
+			"default": "contrast"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "carousel-de-imagens-2025",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}]]></content>
+  </file>
+  <file path="src/index.js">
+    <description>This file registers the block, specifies the edit and save functions, and loads the block's metadata</description>
+    <content><![CDATA[
+/**
+ * Registers a new block provided a unique name and an object defining its behavior.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
+ */
+import { registerBlockType } from '@wordpress/blocks';
+
+/**
+ * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
+ * All files containing `style` keyword are bundled together. The code used
+ * gets applied both to the front of your site and to the editor.
+ *
+ * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
+ */
+import './style.scss';
+
+/**
+ * Internal dependencies
+ */
+import Edit from './edit';
+import metadata from './block.json';
+
+/**
+ * Every block starts by registering a new block type definition.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
+ */
+registerBlockType( metadata.name, {
+	/**
+	 * @see ./edit.js
+	 */
+	edit: Edit,
+} );
+]]></content>
+  </file>
+  <file path="src/edit.js">
+    <description>This file contains the edit function for the block which is responsible for rendering the block in the editor.</description>
+    <content><![CDATA[/**
+ * Retrieves the translation of text.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-i18n/
+ */
+import { __ } from '@wordpress/i18n';
+
+/**
+ * React hook that is used to mark the block wrapper element.
+ * It provides all the necessary props like the class name.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
+ */
+import { useBlockProps, InspectorControls, MediaPlaceholder, RichText } from '@wordpress/block-editor';
+import { PanelBody, RangeControl, ToggleControl, Button, SelectControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
+import { useState, useEffect } from '@wordpress/element';
+
+/**
+ * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
+ * Those files can contain any CSS code that gets applied to the editor.
+ *
+ * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
+ */
+import './editor.scss';
+
+/**
+ * The edit function describes the structure of your block in the context of the
+ * editor. This represents what the editor will render when the block is used.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#edit
+ *
+ * @return {Element} Element to render.
+ */
+export default function Edit( { attributes, setAttributes } ) {
+	const {
+		media,
+		imagesPerView,
+		imageGap,
+		showNavigation,
+		showDots,
+		autoplay,
+		autoplaySpeed,
+		imageHeight,
+		customHeight,
+		captionPosition,
+		captionAlignment,
+		captionColor,
+		captionBackgroundColor,
+		captionFontSize,
+		imageShadow,
+		shadowIntensity,
+		navColor,
+		navIconColor,
+		dotsColor,
+	} = attributes;
+
+	const [ currentIndex, setCurrentIndex ] = useState( 0 );
+	const [ editingCaptionIndex, setEditingCaptionIndex ] = useState( null );
+
+	// Calculate total slides based on images per view
+	const totalSlides = media.length > 0 ? Math.ceil( media.length / imagesPerView ) : 0;
+
+	// Auto-advance carousel in editor
+	useEffect( () => {
+		if ( ! autoplay || media.length === 0 ) {
+			return;
+		}
+
+		const interval = setInterval( () => {
+			setCurrentIndex( ( prev ) => ( prev + 1 ) % totalSlides );
+		}, autoplaySpeed );
+
+		return () => clearInterval( interval );
+	}, [ autoplay, autoplaySpeed, totalSlides, media.length ] );
+
+	const onSelectMedia = ( selectedMedia ) => {
+		setAttributes( {
+			media: selectedMedia.map( ( item ) => ( {
+				id: item.id,
+				url: item.url,
+				alt: item.alt || '',
+				width: item.width,
+				height: item.height,
+				type: item.type || 'image',
+				mime: item.mime || '',
+				caption: '',
+			} ) ),
+		} );
+	};
+
+	const updateMediaCaption = ( index, caption ) => {
+		const updatedMedia = [ ...media ];
+		updatedMedia[ index ] = { ...updatedMedia[ index ], caption };
+		setAttributes( { media: updatedMedia } );
+	};
+
+	const goToPrevious = () => {
+		setCurrentIndex( ( prev ) => ( prev - 1 + totalSlides ) % totalSlides );
+	};
+
+	const goToNext = () => {
+		setCurrentIndex( ( prev ) => ( prev + 1 ) % totalSlides );
+	};
+
+	const goToSlide = ( index ) => {
+		setCurrentIndex( index );
+	};
+
+	const getHeightStyle = () => {
+		if ( imageHeight === 'custom' ) {
+			return { height: `${customHeight}px` };
+		} else if ( imageHeight === 'vertical' ) {
+			return { aspectRatio: '9 / 16' };
+		} else if ( imageHeight === 'horizontal' ) {
+			return { aspectRatio: '16 / 9' };
+		} else if ( imageHeight === 'square' ) {
+			return { aspectRatio: '1 / 1' };
+		}
+		return { aspectRatio: '16 / 9' };
+	};
+
+	const getShadowStyle = () => {
+		if ( ! imageShadow ) return {};
+		
+		const shadows = {
+			light: '0 2px 8px rgba(0, 0, 0, 0.1)',
+			medium: '0 4px 16px rgba(0, 0, 0, 0.15)',
+			heavy: '0 8px 24px rgba(0, 0, 0, 0.2)',
+		};
+		
+		return { boxShadow: shadows[ shadowIntensity ] || shadows.medium };
+	};
+
+	const blockProps = useBlockProps( {
+		className: 'carousel-de-imagens-2025',
+	} );
+
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody title={ __( 'Configurações do Layout', 'carousel-de-imagens-2025' ) }>
+					<RangeControl
+						label={ __( 'Mídias por visualização', 'carousel-de-imagens-2025' ) }
+						value={ imagesPerView }
+						onChange={ ( value ) => {
+							setAttributes( { imagesPerView: value } );
+							setCurrentIndex( 0 );
+						} }
+						min={ 1 }
+						max={ 3 }
+						step={ 1 }
+					/>
+					<RangeControl
+						label={ __( 'Espaçamento (px)', 'carousel-de-imagens-2025' ) }
+						value={ imageGap }
+						onChange={ ( value ) => setAttributes( { imageGap: value } ) }
+						min={ 0 }
+						max={ 60 }
+						step={ 5 }
+					/>
+					<SelectControl
+						label={ __( 'Altura das mídias', 'carousel-de-imagens-2025' ) }
+						value={ imageHeight }
+						options={ [
+							{ label: __( 'Automática (16:9)', 'carousel-de-imagens-2025' ), value: 'auto' },
+							{ label: __( 'Horizontal (16:9)', 'carousel-de-imagens-2025' ), value: 'horizontal' },
+							{ label: __( 'Vertical (9:16)', 'carousel-de-imagens-2025' ), value: 'vertical' },
+							{ label: __( 'Quadrado (1:1)', 'carousel-de-imagens-2025' ), value: 'square' },
+							{ label: __( 'Personalizada', 'carousel-de-imagens-2025' ), value: 'custom' },
+						] }
+						onChange={ ( value ) => setAttributes( { imageHeight: value } ) }
+					/>
+					{ imageHeight === 'custom' && (
+						<RangeControl
+							label={ __( 'Altura personalizada (px)', 'carousel-de-imagens-2025' ) }
+							value={ customHeight }
+							onChange={ ( value ) => setAttributes( { customHeight: value } ) }
+							min={ 200 }
+							max={ 1000 }
+							step={ 10 }
+						/>
+					) }
+				</PanelBody>
+
+				<PanelBody title={ __( 'Legendas', 'carousel-de-imagens-2025' ) } initialOpen={ false }>
+					<SelectControl
+						label={ __( 'Posição das legendas', 'carousel-de-imagens-2025' ) }
+						value={ captionPosition }
+						options={ [
+							{ label: __( 'Abaixo da mídia', 'carousel-de-imagens-2025' ), value: 'below' },
+							{ label: __( 'Sobreposta (inferior)', 'carousel-de-imagens-2025' ), value: 'overlay-bottom' },
+							{ label: __( 'Sobreposta (centro)', 'carousel-de-imagens-2025' ), value: 'overlay-center' },
+						] }
+						onChange={ ( value ) => setAttributes( { captionPosition: value } ) }
+					/>
+					<SelectControl
+						label={ __( 'Alinhamento', 'carousel-de-imagens-2025' ) }
+						value={ captionAlignment }
+						options={ [
+							{ label: __( 'Esquerda', 'carousel-de-imagens-2025' ), value: 'left' },
+							{ label: __( 'Centro', 'carousel-de-imagens-2025' ), value: 'center' },
+							{ label: __( 'Direita', 'carousel-de-imagens-2025' ), value: 'right' },
+						] }
+						onChange={ ( value ) => setAttributes( { captionAlignment: value } ) }
+					/>
+					<SelectControl
+						label={ __( 'Tamanho da fonte', 'carousel-de-imagens-2025' ) }
+						value={ captionFontSize }
+						options={ [
+							{ label: __( 'Pequeno', 'carousel-de-imagens-2025' ), value: 'small' },
+							{ label: __( 'Médio', 'carousel-de-imagens-2025' ), value: 'medium' },
+							{ label: __( 'Grande', 'carousel-de-imagens-2025' ), value: 'large' },
+						] }
+						onChange={ ( value ) => setAttributes( { captionFontSize: value } ) }
+					/>
+					<SelectControl
+						label={ __( 'Cor do texto', 'carousel-de-imagens-2025' ) }
+						value={ captionColor }
+						options={ [
+							{ label: __( 'Contraste', 'carousel-de-imagens-2025' ), value: 'contrast' },
+							{ label: __( 'Contraste 2', 'carousel-de-imagens-2025' ), value: 'contrast-2' },
+							{ label: __( 'Base', 'carousel-de-imagens-2025' ), value: 'base' },
+							{ label: __( 'Base 2', 'carousel-de-imagens-2025' ), value: 'base-2' },
+							{ label: __( 'Accent', 'carousel-de-imagens-2025' ), value: 'accent' },
+						] }
+						onChange={ ( value ) => setAttributes( { captionColor: value } ) }
+					/>
+					{ captionPosition.startsWith( 'overlay' ) && (
+						<SelectControl
+							label={ __( 'Cor de fundo', 'carousel-de-imagens-2025' ) }
+							value={ captionBackgroundColor }
+							options={ [
+								{ label: __( 'Base', 'carousel-de-imagens-2025' ), value: 'base' },
+								{ label: __( 'Base 2', 'carousel-de-imagens-2025' ), value: 'base-2' },
+								{ label: __( 'Contraste', 'carousel-de-imagens-2025' ), value: 'contrast' },
+								{ label: __( 'Transparente escuro', 'carousel-de-imagens-2025' ), value: 'dark-transparent' },
+								{ label: __( 'Transparente claro', 'carousel-de-imagens-2025' ), value: 'light-transparent' },
+							] }
+							onChange={ ( value ) => setAttributes( { captionBackgroundColor: value } ) }
+						/>
+					) }
+				</PanelBody>
+
+				<PanelBody title={ __( 'Estilos Visuais', 'carousel-de-imagens-2025' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Ativar sombra nas mídias', 'carousel-de-imagens-2025' ) }
+						checked={ imageShadow }
+						onChange={ ( value ) => setAttributes( { imageShadow: value } ) }
+					/>
+					{ imageShadow && (
+						<SelectControl
+							label={ __( 'Intensidade da sombra', 'carousel-de-imagens-2025' ) }
+							value={ shadowIntensity }
+							options={ [
+								{ label: __( 'Leve', 'carousel-de-imagens-2025' ), value: 'light' },
+								{ label: __( 'Média', 'carousel-de-imagens-2025' ), value: 'medium' },
+								{ label: __( 'Forte', 'carousel-de-imagens-2025' ), value: 'heavy' },
+							] }
+							onChange={ ( value ) => setAttributes( { shadowIntensity: value } ) }
+						/>
+					) }
+					<SelectControl
+						label={ __( 'Cor de fundo das setas', 'carousel-de-imagens-2025' ) }
+						value={ navColor }
+						options={ [
+							{ label: __( 'Base', 'carousel-de-imagens-2025' ), value: 'base' },
+							{ label: __( 'Base 2', 'carousel-de-imagens-2025' ), value: 'base-2' },
+							{ label: __( 'Contraste', 'carousel-de-imagens-2025' ), value: 'contrast' },
+							{ label: __( 'Accent', 'carousel-de-imagens-2025' ), value: 'accent' },
+						] }
+						onChange={ ( value ) => setAttributes( { navColor: value } ) }
+					/>
+					<SelectControl
+						label={ __( 'Cor dos ícones das setas', 'carousel-de-imagens-2025' ) }
+						value={ navIconColor }
+						options={ [
+							{ label: __( 'Contraste', 'carousel-de-imagens-2025' ), value: 'contrast' },
+							{ label: __( 'Base', 'carousel-de-imagens-2025' ), value: 'base' },
+							{ label: __( 'Accent', 'carousel-de-imagens-2025' ), value: 'accent' },
+						] }
+						onChange={ ( value ) => setAttributes( { navIconColor: value } ) }
+					/>
+					<SelectControl
+						label={ __( 'Cor dos indicadores (dots)', 'carousel-de-imagens-2025' ) }
+						value={ dotsColor }
+						options={ [
+							{ label: __( 'Contraste', 'carousel-de-imagens-2025' ), value: 'contrast' },
+							{ label: __( 'Base', 'carousel-de-imagens-2025' ), value: 'base' },
+							{ label: __( 'Accent', 'carousel-de-imagens-2025' ), value: 'accent' },
+						] }
+						onChange={ ( value ) => setAttributes( { dotsColor: value } ) }
+					/>
+				</PanelBody>
+
+				<PanelBody title={ __( 'Navegação e Autoplay', 'carousel-de-imagens-2025' ) } initialOpen={ false }>
+					<ToggleControl
+						label={ __( 'Mostrar setas de navegação', 'carousel-de-imagens-2025' ) }
+						checked={ showNavigation }
+						onChange={ ( value ) => setAttributes( { showNavigation: value } ) }
+					/>
+					<ToggleControl
+						label={ __( 'Mostrar indicadores (pontos)', 'carousel-de-imagens-2025' ) }
+						checked={ showDots }
+						onChange={ ( value ) => setAttributes( { showDots: value } ) }
+					/>
+					<ToggleControl
+						label={ __( 'Ativar autoplay', 'carousel-de-imagens-2025' ) }
+						checked={ autoplay }
+						onChange={ ( value ) => setAttributes( { autoplay: value } ) }
+					/>
+					{ autoplay && (
+						<RangeControl
+							label={ __( 'Velocidade do autoplay (ms)', 'carousel-de-imagens-2025' ) }
+							value={ autoplaySpeed }
+							onChange={ ( value ) => setAttributes( { autoplaySpeed: value } ) }
+							min={ 1000 }
+							max={ 10000 }
+							step={ 500 }
+						/>
+					) }
+				</PanelBody>
+
+				{ media.length > 0 && (
+					<PanelBody title={ __( 'Gerenciar Mídias', 'carousel-de-imagens-2025' ) }>
+						<Button
+							variant="secondary"
+							isDestructive
+							onClick={ () => {
+								setAttributes( { media: [] } );
+								setCurrentIndex( 0 );
+							} }
+						>
+							{ __( 'Remover todas as mídias', 'carousel-de-imagens-2025' ) }
+						</Button>
+					</PanelBody>
+				) }
+			</InspectorControls>
+
+			<div { ...blockProps }>
+				{ media.length === 0 ? (
+					<MediaPlaceholder
+						icon="images-alt2"
+						labels={ {
+							title: __( 'Carousel de Imagens e Vídeos 2025', 'carousel-de-imagens-2025' ),
+							instructions: __(
+								'Selecione imagens ou vídeos da biblioteca de mídia para criar seu carousel.',
+								'carousel-de-imagens-2025'
+							),
+						} }
+						onSelect={ onSelectMedia }
+						accept="image/*,video/*"
+						allowedTypes={ [ 'image', 'video' ] }
+						multiple
+					/>
+				) : (
+					<div className="carousel-container">
+						<div className="carousel-viewport">
+							<div
+								className="carousel-track"
+								style={ {
+									transform: `translateX(-${ currentIndex * 100 }%)`,
+									gap: `${ imageGap }px`,
+								} }
+							>
+								{ Array.from( { length: totalSlides } ).map( ( _, slideIndex ) => {
+									const startIdx = slideIndex * imagesPerView;
+									const slideMedia = media.slice( startIdx, startIdx + imagesPerView );
+
+									return (
+										<div
+											key={ slideIndex }
+											className="carousel-slide"
+											style={ {
+												gap: `${ imageGap }px`,
+											} }
+										>
+											{ slideMedia.map( ( item, itemIndex ) => {
+												const globalIndex = startIdx + itemIndex;
+												const isVideo = item.type === 'video' || item.mime?.startsWith( 'video/' );
+
+												return (
+													<div
+														key={ item.id }
+														className={ `carousel-media-item caption-position-${ captionPosition }` }
+														style={ {
+															flex: `0 0 calc((100% - ${ imageGap * ( imagesPerView - 1 ) }px) / ${ imagesPerView })`,
+														} }
+													>
+														<div
+															className="carousel-media"
+															style={ { ...getHeightStyle(), ...getShadowStyle() } }
+														>
+															{ isVideo ? (
+																<video
+																	src={ item.url }
+																	controls
+																	muted
+																	loop
+																/>
+															) : (
+																<img src={ item.url } alt={ item.alt } loading="lazy" />
+															) }
+															{ captionPosition.startsWith( 'overlay' ) && (
+																<div
+																	className={ `carousel-caption overlay ${ captionPosition } align-${ captionAlignment } size-${ captionFontSize } color-${ captionColor } bg-${ captionBackgroundColor }` }
+																>
+																	<RichText
+																		tagName="p"
+																		value={ item.caption }
+																		onChange={ ( value ) => updateMediaCaption( globalIndex, value ) }
+																		placeholder={ __( 'Adicione uma legenda...', 'carousel-de-imagens-2025' ) }
+																	/>
+																</div>
+															) }
+														</div>
+														{ captionPosition === 'below' && (
+															<div
+																className={ `carousel-caption below align-${ captionAlignment } size-${ captionFontSize } color-${ captionColor }` }
+															>
+																<RichText
+																	tagName="p"
+																	value={ item.caption }
+																	onChange={ ( value ) => updateMediaCaption( globalIndex, value ) }
+																	placeholder={ __( 'Adicione uma legenda...', 'carousel-de-imagens-2025' ) }
+																/>
+															</div>
+														) }
+													</div>
+												);
+											} ) }
+										</div>
+									);
+								} ) }
+							</div>
+						</div>
+
+						{ showNavigation && totalSlides > 1 && (
+							<>
+								<button
+									className={ `carousel-nav carousel-nav-prev bg-${ navColor }` }
+									onClick={ goToPrevious }
+									aria-label={ __( 'Mídia anterior', 'carousel-de-imagens-2025' ) }
+								>
+									<svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={ `icon-${ navIconColor }` }>
+										<path
+											d="M15 18L9 12L15 6"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+									</svg>
+								</button>
+								<button
+									className={ `carousel-nav carousel-nav-next bg-${ navColor }` }
+									onClick={ goToNext }
+									aria-label={ __( 'Próxima mídia', 'carousel-de-imagens-2025' ) }
+								>
+									<svg width="24" height="24" viewBox="0 0 24 24" fill="none" className={ `icon-${ navIconColor }` }>
+										<path
+											d="M9 18L15 12L9 6"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+									</svg>
+								</button>
+							</>
+						) }
+
+						{ showDots && totalSlides > 1 && (
+							<div className="carousel-dots">
+								{ Array.from( { length: totalSlides } ).map( ( _, index ) => (
+									<button
+										key={ index }
+										className={ `carousel-dot color-${ dotsColor } ${ index === currentIndex ? 'active' : '' }` }
+										onClick={ () => goToSlide( index ) }
+										aria-label={ __( `Ir para slide ${ index + 1 }`, 'carousel-de-imagens-2025' ) }
+									/>
+								) ) }
+							</div>
+						) }
+					</div>
+				) }
+			</div>
+		</>
+	);
+}]]></content>
+  </file>
+  <file path="src/save.js">
+    <description>This file contains the save function for the block which is responsible for creating the static result of rendering the block on the client to display the saved result on the front end.</description>
+    <content><![CDATA[
+]]></content>
+  </file>
+  <file path="src/style.scss">
+    <description>This file contains styles for the block in the front end.</description>
+    <content><![CDATA[/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ */
+
+.carousel-de-imagens-2025 {
+	position: relative;
+	width: 100%;
+	margin: 2rem 0;
+
+	.carousel-container {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.carousel-viewport {
+		width: 100%;
+		overflow: hidden;
+		border-radius: 8px;
+	}
+
+	.carousel-track {
+		display: flex;
+		transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		will-change: transform;
+	}
+
+	.carousel-slide {
+		flex: 0 0 100%;
+		display: flex;
+		width: 100%;
+	}
+
+	.carousel-media-item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+
+		&.caption-position-overlay-bottom,
+		&.caption-position-overlay-center {
+			.carousel-media {
+				position: relative;
+			}
+		}
+	}
+
+	.carousel-media {
+		position: relative;
+		overflow: hidden;
+		border-radius: 6px;
+		background: var(--wp--preset--color--contrast-3, #f0f0f0);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+		img,
+		video {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		img {
+			transition: transform 0.3s ease;
+		}
+
+		&:hover img {
+			transform: scale(1.05);
+		}
+
+		video {
+			object-fit: contain;
+		}
+	}
+
+	// Caption styles
+	.carousel-caption {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		transition: all 0.3s ease;
+
+		p {
+			margin: 0;
+			line-height: 1.5;
+		}
+
+		// Position: below
+		&.below {
+			margin-top: 0.75rem;
+		}
+
+		// Position: overlay
+		&.overlay {
+			position: absolute;
+			left: 0;
+			right: 0;
+			padding: 1rem 1.25rem;
+			backdrop-filter: blur(8px);
+
+			&.overlay-bottom {
+				bottom: 0;
+			}
+
+			&.overlay-center {
+				top: 50%;
+				transform: translateY(-50%);
+			}
+		}
+
+		// Alignment
+		&.align-left {
+			text-align: left;
+		}
+
+		&.align-center {
+			text-align: center;
+		}
+
+		&.align-right {
+			text-align: right;
+		}
+
+		// Font sizes
+		&.size-small {
+			font-size: var(--wp--preset--font-size--small, 0.875rem);
+		}
+
+		&.size-medium {
+			font-size: var(--wp--preset--font-size--medium, 1rem);
+		}
+
+		&.size-large {
+			font-size: var(--wp--preset--font-size--large, 1.25rem);
+		}
+
+		// Colors
+		&.color-contrast {
+			color: var(--wp--preset--color--contrast, #000);
+		}
+
+		&.color-contrast-2 {
+			color: var(--wp--preset--color--contrast-2, #666);
+		}
+
+		&.color-base {
+			color: var(--wp--preset--color--base, #fff);
+		}
+
+		&.color-base-2 {
+			color: var(--wp--preset--color--base-2, #f9f9f9);
+		}
+
+		&.color-accent {
+			color: var(--wp--preset--color--accent, #0073aa);
+		}
+
+		// Background colors for overlay
+		&.bg-base {
+			background-color: var(--wp--preset--color--base, #fff);
+		}
+
+		&.bg-base-2 {
+			background-color: var(--wp--preset--color--base-2, #f9f9f9);
+		}
+
+		&.bg-contrast {
+			background-color: var(--wp--preset--color--contrast, #000);
+		}
+
+		&.bg-dark-transparent {
+			background-color: rgba(0, 0, 0, 0.7);
+		}
+
+		&.bg-light-transparent {
+			background-color: rgba(255, 255, 255, 0.7);
+		}
+	}
+
+	// Navigation arrows
+	.carousel-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		border: none;
+		border-radius: 50%;
+		width: 48px;
+		height: 48px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		z-index: 10;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+		&:hover {
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+			transform: translateY(-50%) scale(1.1);
+		}
+
+		&:active {
+			transform: translateY(-50%) scale(0.95);
+		}
+
+		// Background colors
+		&.bg-base {
+			background-color: var(--wp--preset--color--base, #fff);
+		}
+
+		&.bg-base-2 {
+			background-color: var(--wp--preset--color--base-2, #f9f9f9);
+		}
+
+		&.bg-contrast {
+			background-color: var(--wp--preset--color--contrast, #000);
+		}
+
+		&.bg-accent {
+			background-color: var(--wp--preset--color--accent, #0073aa);
+		}
+
+		// Icon colors
+		svg.icon-contrast {
+			color: var(--wp--preset--color--contrast, #000);
+		}
+
+		svg.icon-base {
+			color: var(--wp--preset--color--base, #fff);
+		}
+
+		svg.icon-accent {
+			color: var(--wp--preset--color--accent, #0073aa);
+		}
+
+		&.carousel-nav-prev {
+			left: 1rem;
+		}
+
+		&.carousel-nav-next {
+			right: 1rem;
+		}
+	}
+
+	// Dots
+	.carousel-dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+		padding: 0.5rem;
+	}
+
+	.carousel-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		border: 2px solid;
+		background: transparent;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		padding: 0;
+
+		// Dot colors
+		&.color-contrast {
+			border-color: var(--wp--preset--color--contrast, #000);
+
+			&.active {
+				background: var(--wp--preset--color--contrast, #000);
+			}
+		}
+
+		&.color-base {
+			border-color: var(--wp--preset--color--base, #fff);
+
+			&.active {
+				background: var(--wp--preset--color--base, #fff);
+			}
+		}
+
+		&.color-accent {
+			border-color: var(--wp--preset--color--accent, #0073aa);
+
+			&.active {
+				background: var(--wp--preset--color--accent, #0073aa);
+			}
+		}
+
+		&:hover {
+			transform: scale(1.2);
+			border-width: 3px;
+		}
+
+		&.active {
+			transform: scale(1.3);
+		}
+
+		&:focus {
+			outline: 2px solid;
+			outline-offset: 2px;
+		}
+	}
+
+	/* Responsive adjustments */
+	@media (max-width: 768px) {
+		.carousel-nav {
+			width: 40px;
+			height: 40px;
+
+			&.carousel-nav-prev {
+				left: 0.5rem;
+			}
+
+			&.carousel-nav-next {
+				right: 0.5rem;
+			}
+		}
+
+		.carousel-dots {
+			margin-top: 1rem;
+			gap: 0.5rem;
+		}
+
+		.carousel-dot {
+			width: 8px;
+			height: 8px;
+		}
+
+		.carousel-caption {
+			padding: 0.5rem 0.75rem;
+			font-size: 0.875rem;
+
+			&.overlay {
+				padding: 0.75rem 1rem;
+			}
+		}
+	}
+
+	/* Accessibility */
+	.carousel-nav:focus-visible,
+	.carousel-dot:focus-visible {
+		outline: 2px solid;
+		outline-offset: 4px;
+	}
+}]]></content>
+  </file>
+  <file path="src/editor.scss">
+    <description>This file contains styles for the block in the editor.</description>
+    <content><![CDATA[
+/**
+ * The following styles get applied inside the editor only.
+ */
+
+.carousel-de-imagens-2025 {
+	.components-placeholder {
+		min-height: 300px;
+		background: var(--wp--preset--color--base-2, #f9f9f9);
+		border: 2px dashed var(--wp--preset--color--contrast-3, #ddd);
+		border-radius: 8px;
+
+		.components-placeholder__label {
+			color: var(--wp--preset--color--contrast, #000);
+			font-weight: 600;
+		}
+
+		.components-placeholder__instructions {
+			color: var(--wp--preset--color--contrast-2, #666);
+		}
+
+		.components-button {
+			margin-top: 1rem;
+		}
+	}
+}
+]]></content>
+  </file>
+  <file path="src/view.js">
+    <description>This file contains the view function for the block which is responsible for rendering interactive behaviors of the block on the front end.</description>
+    <content><![CDATA[
+/**
+ * Frontend JavaScript for Carousel de Imagens 2025
+ * Handles carousel navigation and autoplay on the frontend
+ */
+
+( function () {
+	'use strict';
+
+	function initCarousel( carouselElement ) {
+		const track = carouselElement.querySelector( '.carousel-track' );
+		const prevButton = carouselElement.querySelector( '.carousel-nav-prev' );
+		const nextButton = carouselElement.querySelector( '.carousel-nav-next' );
+		const dots = carouselElement.querySelectorAll( '.carousel-dot' );
+		
+		const autoplay = carouselElement.dataset.autoplay === 'true';
+		const autoplaySpeed = parseInt( carouselElement.dataset.autoplaySpeed, 10 ) || 3000;
+		const totalSlides = dots.length;
+		
+		let currentIndex = 0;
+		let autoplayInterval = null;
+
+		function goToSlide( index ) {
+			if ( index < 0 ) {
+				currentIndex = totalSlides - 1;
+			} else if ( index >= totalSlides ) {
+				currentIndex = 0;
+			} else {
+				currentIndex = index;
+			}
+
+			track.style.transform = `translateX(-${ currentIndex * 100 }%)`;
+
+			// Update dots
+			dots.forEach( ( dot, i ) => {
+				if ( i === currentIndex ) {
+					dot.classList.add( 'active' );
+					dot.setAttribute( 'aria-current', 'true' );
+				} else {
+					dot.classList.remove( 'active' );
+					dot.removeAttribute( 'aria-current' );
+				}
+			} );
+
+			// Reset autoplay timer
+			if ( autoplay ) {
+				resetAutoplay();
+			}
+		}
+
+		function goToNext() {
+			goToSlide( currentIndex + 1 );
+		}
+
+		function goToPrevious() {
+			goToSlide( currentIndex - 1 );
+		}
+
+		function startAutoplay() {
+			if ( autoplay && totalSlides > 1 ) {
+				autoplayInterval = setInterval( goToNext, autoplaySpeed );
+			}
+		}
+
+		function stopAutoplay() {
+			if ( autoplayInterval ) {
+				clearInterval( autoplayInterval );
+				autoplayInterval = null;
+			}
+		}
+
+		function resetAutoplay() {
+			stopAutoplay();
+			startAutoplay();
+		}
+
+		// Event listeners
+		if ( prevButton ) {
+			prevButton.addEventListener( 'click', goToPrevious );
+		}
+
+		if ( nextButton ) {
+			nextButton.addEventListener( 'click', goToNext );
+		}
+
+		dots.forEach( ( dot, index ) => {
+			dot.addEventListener( 'click', () => goToSlide( index ) );
+		} );
+
+		// Keyboard navigation
+		carouselElement.addEventListener( 'keydown', ( e ) => {
+			if ( e.key === 'ArrowLeft' ) {
+				e.preventDefault();
+				goToPrevious();
+			} else if ( e.key === 'ArrowRight' ) {
+				e.preventDefault();
+				goToNext();
+			}
+		} );
+
+		// Pause autoplay on hover
+		carouselElement.addEventListener( 'mouseenter', stopAutoplay );
+		carouselElement.addEventListener( 'mouseleave', () => {
+			if ( autoplay ) {
+				startAutoplay();
+			}
+		} );
+
+		// Pause autoplay when tab is not visible
+		document.addEventListener( 'visibilitychange', () => {
+			if ( document.hidden ) {
+				stopAutoplay();
+			} else if ( autoplay ) {
+				startAutoplay();
+			}
+		} );
+
+		// Touch/swipe support
+		let touchStartX = 0;
+		let touchEndX = 0;
+
+		carouselElement.addEventListener( 'touchstart', ( e ) => {
+			touchStartX = e.changedTouches[ 0 ].screenX;
+		}, { passive: true } );
+
+		carouselElement.addEventListener( 'touchend', ( e ) => {
+			touchEndX = e.changedTouches[ 0 ].screenX;
+			handleSwipe();
+		}, { passive: true } );
+
+		function handleSwipe() {
+			const swipeThreshold = 50;
+			const diff = touchStartX - touchEndX;
+
+			if ( Math.abs( diff ) > swipeThreshold ) {
+				if ( diff > 0 ) {
+					goToNext();
+				} else {
+					goToPrevious();
+				}
+			}
+		}
+
+		// Initialize
+		goToSlide( 0 );
+		startAutoplay();
+
+		// Cleanup on unload
+		window.addEventListener( 'beforeunload', stopAutoplay );
+	}
+
+	// Initialize all carousels on the page
+	function initAllCarousels() {
+		const carousels = document.querySelectorAll( '.carousel-de-imagens-2025 .carousel-container' );
+		carousels.forEach( initCarousel );
+	}
+
+	// Run on DOM ready
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', initAllCarousels );
+	} else {
+		initAllCarousels();
+	}
+
+	// Re-initialize on dynamic content load (for block themes)
+	if ( window.MutationObserver ) {
+		const observer = new MutationObserver( ( mutations ) => {
+			mutations.forEach( ( mutation ) => {
+				mutation.addedNodes.forEach( ( node ) => {
+					if ( node.nodeType === 1 && node.querySelector ) {
+						const newCarousels = node.querySelectorAll( '.carousel-de-imagens-2025 .carousel-container' );
+						newCarousels.forEach( initCarousel );
+					}
+				} );
+			} );
+		} );
+
+		observer.observe( document.body, {
+			childList: true,
+			subtree: true,
+		} );
+	}
+}() );
+]]></content>
+  </file>
+  <file path="src/render.php">
+    <description>This file contains the render callback function for the block, which is responsible for rendering the block content on the front end.</description>
+    <content><![CDATA[<?php
+/**
+ * Render callback for Carousel de Imagens 2025
+ *
+ * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$media = isset( $attributes['media'] ) ? $attributes['media'] : array();
+$images_per_view = isset( $attributes['imagesPerView'] ) ? intval( $attributes['imagesPerView'] ) : 3;
+$image_gap = isset( $attributes['imageGap'] ) ? intval( $attributes['imageGap'] ) : 20;
+$show_navigation = isset( $attributes['showNavigation'] ) ? $attributes['showNavigation'] : true;
+$show_dots = isset( $attributes['showDots'] ) ? $attributes['showDots'] : true;
+$autoplay = isset( $attributes['autoplay'] ) ? $attributes['autoplay'] : true;
+$autoplay_speed = isset( $attributes['autoplaySpeed'] ) ? intval( $attributes['autoplaySpeed'] ) : 3000;
+$image_height = isset( $attributes['imageHeight'] ) ? $attributes['imageHeight'] : 'auto';
+$custom_height = isset( $attributes['customHeight'] ) ? intval( $attributes['customHeight'] ) : 400;
+$caption_position = isset( $attributes['captionPosition'] ) ? $attributes['captionPosition'] : 'below';
+$caption_alignment = isset( $attributes['captionAlignment'] ) ? $attributes['captionAlignment'] : 'center';
+$caption_color = isset( $attributes['captionColor'] ) ? $attributes['captionColor'] : 'contrast';
+$caption_bg_color = isset( $attributes['captionBackgroundColor'] ) ? $attributes['captionBackgroundColor'] : 'base';
+$caption_font_size = isset( $attributes['captionFontSize'] ) ? $attributes['captionFontSize'] : 'medium';
+$image_shadow = isset( $attributes['imageShadow'] ) ? $attributes['imageShadow'] : true;
+$shadow_intensity = isset( $attributes['shadowIntensity'] ) ? $attributes['shadowIntensity'] : 'medium';
+$nav_color = isset( $attributes['navColor'] ) ? $attributes['navColor'] : 'base';
+$nav_icon_color = isset( $attributes['navIconColor'] ) ? $attributes['navIconColor'] : 'contrast';
+$dots_color = isset( $attributes['dotsColor'] ) ? $attributes['dotsColor'] : 'contrast';
+
+if ( empty( $media ) ) {
+	return;
+}
+
+$total_slides = ceil( count( $media ) / $images_per_view );
+
+// Build height style
+$height_style = '';
+if ( $image_height === 'custom' ) {
+	$height_style = 'height: ' . esc_attr( $custom_height ) . 'px;';
+} elseif ( $image_height === 'vertical' ) {
+	$height_style = 'aspect-ratio: 9 / 16;';
+} elseif ( $image_height === 'horizontal' ) {
+	$height_style = 'aspect-ratio: 16 / 9;';
+} elseif ( $image_height === 'square' ) {
+	$height_style = 'aspect-ratio: 1 / 1;';
+} else {
+	$height_style = 'aspect-ratio: 16 / 9;';
+}
+
+// Build shadow style
+$shadow_style = '';
+if ( $image_shadow ) {
+	$shadows = array(
+		'light'  => '0 2px 8px rgba(0, 0, 0, 0.1)',
+		'medium' => '0 4px 16px rgba(0, 0, 0, 0.15)',
+		'heavy'  => '0 8px 24px rgba(0, 0, 0, 0.2)',
+	);
+	$shadow_style = 'box-shadow: ' . ( isset( $shadows[ $shadow_intensity ] ) ? $shadows[ $shadow_intensity ] : $shadows['medium'] ) . ';';
+}
+
+$wrapper_attributes = get_block_wrapper_attributes( array(
+	'class' => 'carousel-de-imagens-2025',
+) );
+?>
+
+<div <?php echo $wrapper_attributes; ?>>
+	<div 
+		class="carousel-container" 
+		data-autoplay="<?php echo esc_attr( $autoplay ? 'true' : 'false' ); ?>"
+		data-autoplay-speed="<?php echo esc_attr( $autoplay_speed ); ?>"
+		tabindex="0"
+		role="region"
+		aria-label="<?php esc_attr_e( 'Carousel de imagens e vídeos', 'carousel-de-imagens-2025' ); ?>"
+	>
+		<div class="carousel-viewport">
+			<div 
+				class="carousel-track" 
+				style="gap: <?php echo esc_attr( $image_gap ); ?>px;"
+				role="list"
+			>
+				<?php for ( $slide_index = 0; $slide_index < $total_slides; $slide_index++ ) : ?>
+					<?php
+					$start_idx = $slide_index * $images_per_view;
+					$slide_media = array_slice( $media, $start_idx, $images_per_view );
+					?>
+					<div 
+						class="carousel-slide" 
+						style="gap: <?php echo esc_attr( $image_gap ); ?>px;"
+						role="listitem"
+						aria-label="<?php echo esc_attr( sprintf( __( 'Slide %d de %d', 'carousel-de-imagens-2025' ), $slide_index + 1, $total_slides ) ); ?>"
+					>
+						<?php foreach ( $slide_media as $item ) : ?>
+							<?php
+							$is_video = isset( $item['type'] ) && $item['type'] === 'video' || 
+										( isset( $item['mime'] ) && strpos( $item['mime'], 'video/' ) === 0 );
+							$caption = isset( $item['caption'] ) ? $item['caption'] : '';
+							?>
+							<div 
+								class="carousel-media-item caption-position-<?php echo esc_attr( $caption_position ); ?>"
+								style="flex: 0 0 calc((100% - <?php echo esc_attr( $image_gap * ( $images_per_view - 1 ) ); ?>px) / <?php echo esc_attr( $images_per_view ); ?>);"
+							>
+								<div 
+									class="carousel-media"
+									style="<?php echo $height_style . ' ' . $shadow_style; ?>"
+								>
+									<?php if ( $is_video ) : ?>
+										<video 
+											src="<?php echo esc_url( $item['url'] ); ?>"
+											controls
+											muted
+											loop
+											aria-label="<?php echo esc_attr( $item['alt'] ?? __( 'Vídeo do carousel', 'carousel-de-imagens-2025' ) ); ?>"
+										></video>
+									<?php else : ?>
+										<img 
+											src="<?php echo esc_url( $item['url'] ); ?>" 
+											alt="<?php echo esc_attr( $item['alt'] ?? '' ); ?>"
+											loading="lazy"
+											width="<?php echo esc_attr( $item['width'] ?? '' ); ?>"
+											height="<?php echo esc_attr( $item['height'] ?? '' ); ?>"
+										/>
+									<?php endif; ?>
+									
+									<?php if ( ! empty( $caption ) && strpos( $caption_position, 'overlay' ) === 0 ) : ?>
+										<div class="carousel-caption overlay <?php echo esc_attr( $caption_position . ' align-' . $caption_alignment . ' size-' . $caption_font_size . ' color-' . $caption_color . ' bg-' . $caption_bg_color ); ?>">
+											<p><?php echo wp_kses_post( $caption ); ?></p>
+										</div>
+									<?php endif; ?>
+								</div>
+								
+								<?php if ( ! empty( $caption ) && $caption_position === 'below' ) : ?>
+									<div class="carousel-caption below <?php echo esc_attr( 'align-' . $caption_alignment . ' size-' . $caption_font_size . ' color-' . $caption_color ); ?>">
+										<p><?php echo wp_kses_post( $caption ); ?></p>
+									</div>
+								<?php endif; ?>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				<?php endfor; ?>
+			</div>
+		</div>
+
+		<?php if ( $show_navigation && $total_slides > 1 ) : ?>
+			<button 
+				class="carousel-nav carousel-nav-prev bg-<?php echo esc_attr( $nav_color ); ?>" 
+				aria-label="<?php esc_attr_e( 'Mídia anterior', 'carousel-de-imagens-2025' ); ?>"
+				type="button"
+			>
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="icon-<?php echo esc_attr( $nav_icon_color ); ?>">
+					<path 
+						d="M15 18L9 12L15 6" 
+						stroke="currentColor" 
+						stroke-width="2" 
+						stroke-linecap="round" 
+						stroke-linejoin="round"
+					/>
+				</svg>
+			</button>
+			<button 
+				class="carousel-nav carousel-nav-next bg-<?php echo esc_attr( $nav_color ); ?>" 
+				aria-label="<?php esc_attr_e( 'Próxima mídia', 'carousel-de-imagens-2025' ); ?>"
+				type="button"
+			>
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="icon-<?php echo esc_attr( $nav_icon_color ); ?>">
+					<path 
+						d="M9 18L15 12L9 6" 
+						stroke="currentColor" 
+						stroke-width="2" 
+						stroke-linecap="round" 
+						stroke-linejoin="round"
+					/>
+				</svg>
+			</button>
+		<?php endif; ?>
+
+		<?php if ( $show_dots && $total_slides > 1 ) : ?>
+			<div class="carousel-dots" role="tablist" aria-label="<?php esc_attr_e( 'Navegação do carousel', 'carousel-de-imagens-2025' ); ?>">
+				<?php for ( $i = 0; $i < $total_slides; $i++ ) : ?>
+					<button 
+						class="carousel-dot color-<?php echo esc_attr( $dots_color ); ?> <?php echo $i === 0 ? 'active' : ''; ?>"
+						aria-label="<?php echo esc_attr( sprintf( __( 'Ir para slide %d', 'carousel-de-imagens-2025' ), $i + 1 ) ); ?>"
+						role="tab"
+						aria-selected="<?php echo $i === 0 ? 'true' : 'false'; ?>"
+						type="button"
+					></button>
+				<?php endfor; ?>
+			</div>
+		<?php endif; ?>
+	</div>
+</div>]]></content>
+  </file>
+</artefact>
